@@ -33,4 +33,4 @@ All notable changes to this project are documented here. The format is based on
   (wave-av/wave-foundation-public#73) <!-- # guard:allow public wave-foundation-public repo; guard term matches at hyphen boundary -->
 
 ### Changed
-- `pebble-v1.yaml`: `wave-ai-assistant` model `claude-sonnet-4-6` → `claude-sonnet-5` (current sonnet-tier workhorse per wave-model-governance catalog SSOT, task #118). <!-- # guard:allow changelog reference to model catalog -->
+- `pebble-v1.yaml`: `wave-ai-assistant` model `claude-sonnet-4-6` → `claude-sonnet-5` (the current Sonnet model for everyday work).
