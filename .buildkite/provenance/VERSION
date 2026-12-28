@@ -1,8 +1,6 @@
 O1 provenance emitter vendored for Buildkite wiring.
 source_repo: internal
-source_branch: feat/prov-emitter-o1
 source_sha: cad13c68d53d8b55d43934b03bd2e1e95ba4b3e7
-source_dir: governance/tools/build-provenance
 vendored: 2026-10-20
 files (sha256 as stored here; comments edited after vendoring):
   bin/emit-provenance.mjs 20970fb174e4cb7e869230a20980083b9b83cf22519b28efbd57adf7f80a582b

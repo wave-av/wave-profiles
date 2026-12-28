@@ -1,6 +1,6 @@
 # foundation-gate.yml — calls the INLINED checks at ./.github/workflows/_checks.yml.
 #
-# WHY INLINED: dispatch-edge is PUBLIC; the shared checks repo is PRIVATE. GitHub Actions does
+# WHY INLINED: this repo is PUBLIC; the shared checks repo is PRIVATE. GitHub Actions does
 # NOT permit a public repo to consume a private repo's reusable workflow even with org-level
 # access set to "enterprise" — the call fails in 0s with 0 jobs (workflow_run never starts).
 # We tested this end-to-end; access settings change had no effect. `_checks.yml` mirrors
