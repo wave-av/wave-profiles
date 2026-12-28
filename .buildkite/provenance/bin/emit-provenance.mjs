@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// emit-provenance — build a provenance.json for one Buildkite run (WAVE-26503 O1).
+// emit-provenance — build a provenance.json for one Buildkite run.
 //
 // Collects pipeline/build identity from BUILDKITE_* env, per-step facts from a
 // steps manifest, guard outputs from a guards manifest, hashes each executed
@@ -151,7 +151,7 @@ function main() {
   });
 
   // Secret records may scope to guard keys too: template-injected guards are attested in
-  // the guards manifest, not the steps manifest (their commands live in the wave-ci checkout,
+  // the guards manifest, not the steps manifest (their commands live in the CI kit checkout,
   // not under --repo-dir, so they cannot be steps entries).
   const stepKeys = new Set([...steps.map((s) => s.key), ...guards.map((g) => g.key)]);
   const injected = parsePairs(args.injected || env.PROVENANCE_INJECTED, 'injected', false);

@@ -1,7 +1,7 @@
-# Thin uploader (wave-ci#70). This is the whole pipeline file of a templated repo.
-# One step: .buildkite/wave-ci.sh checks out the wave-ci commit pinned in .buildkite/wave-ci.json,
-# renders the repo's template, caps-lints the result and uploads it. Edit wave-ci.json, not this.
-# The same YAML is what the #71 onboarding wrapper puts in the pipeline's Steps setting.
+# Thin uploader. This is the whole pipeline file of a templated repo.
+# One step: the shim beside this file checks out the CI kit commit pinned in the JSON file here,
+# renders the repo's template, caps-lints the result and uploads it. Edit the JSON, not this.
+# The same YAML is what the onboarding wrapper puts in the pipeline's Steps setting.
 steps:
   - label: ":pipeline: wave-ci render + caps-lint + upload"
     key: wave-ci-render
