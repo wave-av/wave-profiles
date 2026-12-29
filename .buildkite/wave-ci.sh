@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# wave-ci shim (wave-ci#70). FIXED CONTENT: identical in every repo; copy it from
-# wave-ci/repo-kit/.buildkite/wave-ci.sh and commit it with mode 100755. Do not edit per repo.
+# CI kit shim. FIXED CONTENT: identical in every repo; copy it from the CI kit's repo-kit folder
+# and commit it with mode 100755. Do not edit per repo.
 #
 # Every step of a templated pipeline runs this one checked-in script with no arguments (the
 # fpc-isolated agents run with no-command-eval). It:
-#   1. reads the wave-ci pin from .buildkite/wave-ci.json (key "wave_ci") and refuses anything but
+#   1. reads the CI kit pin from the JSON file beside it (key "wave_ci") and refuses anything but
 #      a full 40-hex commit sha (never a branch, tag or short sha),
 #   2. INSIDE a Buildkite job (BUILDKITE=true or BUILDKITE_JOB_ID set) never fetches anything: it
 #      uses only the checkout the golden image's ROOT helper placed for this pin and the image's
-#      post-checkout hook exported as WAVE_CI_DIR / WAVE_CI_SHA (ci-smoke#9, wave-ci#81). It
+#      post-checkout hook exported as WAVE_CI_DIR / WAVE_CI_SHA. It
 #      re-verifies that checkout (a real directory, owned by root, nothing in it writable, HEAD ==
 #      the pin, clean) and refuses otherwise. No WAVE_CI_DIR in a job is a refusal, never a fetch.
 #   3. OUTSIDE a Buildkite job (a developer machine), uses WAVE_CI_DIR the same way when set, else
-#      fetches exactly the pinned commit into a temp dir (WAVE_CI_SRC, else the mirror
-#      /opt/wave/wave-ci.git, else GitHub; git only) and verifies HEAD,
-#   4. runs wave-ci's step dispatcher, which runs the action named by WAVE_JOB_ACTION.
+#      fetches exactly the pinned commit into a temp dir (WAVE_CI_SRC, else the local
+#      mirror, else GitHub; git only) and verifies HEAD,
+#   4. runs the CI kit's step dispatcher, which runs the action named by WAVE_JOB_ACTION.
 #
 # WAVE_CI_SRC, WAVE_CI_TEST_SYSTEM_PATH and WAVE_CI_TEST_DIR_OWNER are local test overrides. They
 # are ignored inside a Buildkite job, and a job cannot set them anyway: the guest agent refuses any
@@ -26,7 +26,7 @@ umask 077
 in_job=0
 if [[ "${BUILDKITE:-}" == true || -n "${BUILDKITE_JOB_ID:-}" ]]; then in_job=1; fi
 if [[ $in_job == 1 && -z "${WAVE_CI_DIR:-}" ]]; then
-  printf 'wave-ci.sh: refusing: WAVE_CI_DIR is not set; inside a Buildkite job wave-ci comes only from the image (post-checkout hook), never from a fetch\n' >&2
+  printf 'wave-ci.sh: refusing: WAVE_CI_DIR is not set; inside a Buildkite job the CI kit comes only from the image (post-checkout hook), never from a fetch\n' >&2
   exit 2
 fi
 
@@ -45,7 +45,7 @@ pin="$(cd / && env -i PATH="$sys_path" node -e '
   process.stdout.write(v.wave_ci);
 ' "$cfg")" || { printf 'wave-ci.sh: refusing: .buildkite/wave-ci.json is not valid JSON with a string "wave_ci"\n' >&2; exit 2; }
 if [[ ! "$pin" =~ ^[0-9a-f]{40}$ ]]; then
-  printf 'wave-ci.sh: refusing: wave_ci must be a full 40-hex wave-ci commit sha, not a branch, tag or short sha\n' >&2
+  printf 'wave-ci.sh: refusing: wave_ci must be a full 40-hex commit sha, not a branch, tag or short sha\n' >&2
   exit 2
 fi
 
@@ -103,7 +103,7 @@ if [[ $in_job == 1 ]]; then exit 2; fi # unreachable (refused at the top); belt 
 # ---- local use only (not a Buildkite job): fetch the pinned commit ----------------------------------
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
-dest="$work/wave-ci"
+dest="$work/kit"
 git init -q "$dest"
 
 export GIT_TERMINAL_PROMPT=0
@@ -118,13 +118,13 @@ for src in "${sources[@]}"; do
   if git -C "$dest" fetch -q --no-tags --depth 1 "$src" "$pin" 2>/dev/null; then fetched=1; break; fi
 done
 if [[ $fetched != 1 ]]; then
-  printf 'wave-ci.sh: could not fetch wave-ci %s from any source (%s)\n' "$pin" "${#sources[@]}" >&2
+  printf 'wave-ci.sh: could not fetch the CI kit %s from any source (%s)\n' "$pin" "${#sources[@]}" >&2
   exit 1
 fi
 git -C "$dest" -c advice.detachedHead=false checkout -q --detach FETCH_HEAD
 head="$(git -C "$dest" rev-parse HEAD)"
 if [[ "$head" != "$pin" ]]; then
-  printf 'wave-ci.sh: refusing: fetched wave-ci HEAD does not equal the pin\n' >&2
+  printf 'wave-ci.sh: refusing: fetched CI kit HEAD does not equal the pin\n' >&2
   exit 1
 fi
 

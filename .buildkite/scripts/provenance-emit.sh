@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# provenance-emit — WAVE-26520 O1 wiring v1: emit the per-run provenance.json
-# (SLSA-style, feeds WAVE-26504 Q4 attestation) and upload it as a BK artifact.
+# provenance-emit — wiring v1: emit the per-run provenance.json
+# (SLSA-style, feeds later attestation) and upload it as a BK artifact.
 #
 # QUEUE: fpc-isolated. This step receives NO secrets. The secret NAME below
 # (GUARD_PRIVATE_REPOS) is a name-only claim about what the host injected

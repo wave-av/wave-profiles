@@ -26,8 +26,8 @@ export function sha256Hex(bytes) {
 
 /**
  * Digest of a provenance document: sha256 over the canonical form of the
- * document with the `digest` field removed. Unsigned-but-hashed: WAVE-26504
- * Q4 signs this digest; v1 only binds the fields together.
+ * document with the `digest` field removed. Unsigned-but-hashed: a later
+ * version signs this digest; v1 only binds the fields together.
  */
 export function digestProvenance(doc) {
   const { digest: _ignored, ...rest } = doc;

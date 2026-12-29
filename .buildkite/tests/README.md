@@ -1,4 +1,4 @@
-# .buildkite/tests — pipeline gate tests (WAVE-26503 S1/S2)
+# .buildkite/tests — pipeline gate tests (S1/S2)
 
 Run from the repo root, no repo dependencies:
 
@@ -11,4 +11,4 @@ Run from the repo root, no repo dependencies:
 Both exit non-zero on failure. They are not wired into `ci.sh`: the FPC
 agent image is not known to carry bats/pyyaml, and breaking `node-gates`
 on missing test tooling would be worse than no gate. Wiring belongs to
-WAVE-26516 (L1 fail-closed lint).
+the fail-closed lint work.
